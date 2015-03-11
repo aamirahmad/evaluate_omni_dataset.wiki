@@ -1,0 +1,3 @@
+Welcome to the evaluate_omni_dataset wiki!
+Here you will find instructions on ho to use this package.
+
