@@ -19,9 +19,7 @@ The purpose of package evaluate_omni_dataset is twofold:
 
 * Make sure that you have the GT system's right camera images, again downloaded from the same place as mentioned above. Assume that the directory of images is located /path/to/rightImagesDirectory
 
-* In a terminal type and execute 
-rosbag play -l /path/to/gtrosbag/4_Robot_Experiment_GT.bag 
-estimatedOrangeBallState
+* In a terminal type and execute 'rosbag play -l /path/to/gtrosbag/4_Robot_Experiment_GT.bag'
 
 * In another terminal screen run your estimator rosnode that is supposed to publish the robot and target estimates. If you have not specifically used the rostopics "estimated_omni_poses" and "estimatedOrangeBallState" in your estimator then redirect those topics by using := to "estimated_omni_poses" and "estimatedOrangeBallState"
 
