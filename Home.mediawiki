@@ -1,3 +1,33 @@
 Welcome to the evaluate_omni_dataset wiki!
 Here you will find instructions on ho to use this package.
 
+==Detailed Description of the Package==
+
+evaluate_omni_dataset is designed as a benchmarking tool to be used in conjuction with the package read_omni_dataset. Very briefly, read_omni_dataset provides a platform to "read" sensor messages from the rosbags of the datasets as well as to develop perception related functionalities.  
+
+The purpose of package evaluate_omni_dataset is twofold: 
+
+1. Compute error in the estimated robot/target states (in realtime) with resepect to the corresponding ground truth (GT). 
+2. A visual display feedback to the developer of the estimation algorithm. GT poses and the estimated poses are re-projected and overlaid on top of the right camera's image stream.
+
+==How to use==
+
+1. First, we need to make sure that rospackage read_omni_dataset is installed. The main reason is that the custom ros message RobotState.msg and BallData.msg, which is a part of read_omni_dataset needs to be present/installed. The second reason is that the user is expected to have used read_omni_dataset to build an estimator that publishes the robot states and target states in a format specified by the custom messages RobotState.msg and BallData.msg. Although it is not essential to have used the read_omni_dataset to develop/implement the estimator, it is essential that that estimator is publishing estimates of types RobotState.msg and BallData.msg.
+
+2. Make sure that you have the GT rosbag 4_Robot_Experiment_GT.bag which you should have downloaded with the rest of the dataset rosbags from here: http://datasets.isr.ist.utl.pt/lrmdataset/4_Robots_DataSet/rosbags/
+Assume that the rosbag is located at </path/to/gtrosbag>
+
+3. Make sure that you have the GT system's right camera images, again downloaded from the same place as mentioned above. 
+Assume that the directory of images is located </path/to/rightImagesDirectory>
+
+4. In a terminal type and execute 
+rosbag play -l </path/to/gtrosbag>/4_Robot_Experiment_GT.bag 
+estimatedOrangeBallState
+
+5. In another terminal screen run your estimator rosnode that is supposed to publish the robot and target estimates. If you have not specifically used the rostopics "estimated_omni_poses" and "estimatedOrangeBallState" in your estimator then redirect those topics by using := to "estimated_omni_poses" and "estimatedOrangeBallState"
+
+6. Open the launch file 'gt_evaluationStart.launch' and replace the default argument (in the 'args' field) with </path/to/rightImagesDirectory>
+
+7. Thats it. If you have followed the procedure as mentioned above and the dependencies of the packages are installed (which you can find in the package manifesto), you should be able to see the overlaid video stream as well as error in poses and positions getting published on their respective rostopics.
+
+
